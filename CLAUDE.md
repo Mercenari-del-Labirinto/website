@@ -91,3 +91,5 @@ import photo from "../../../assets/2026/<slug>/photo.jpg";
 
 Prose text must wrap at 80 columns. Content is written in Italian unless
 `lang: en` is set in the frontmatter.
+
+@AGENTS.md
