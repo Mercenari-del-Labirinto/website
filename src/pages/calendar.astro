@@ -136,24 +136,22 @@ if (!skipCalendar && events.length === 0) {
     <Header />
     <main>
       <h1>Calendario Eventi {now.getFullYear()}</h1>
-      {
-        skipCalendar ? (
-          <p>Calendario non disponibile in questa build.</p>
-        ) : (
-          <div class="calendar-grid">
-            {events.map((event) => (
-              <div class="event-card">
-                <h3>{event.title}</h3>
-                <div class="event-date">{event.when}</div>
-                {event.description && <p>{event.description}</p>}
-              </div>
-            ))}
-            <div>
-              <a href={googleCalendarLink}>Aggiungi al tuo Google Calendar</a>
+      {skipCalendar ? (
+        <p>Calendario non disponibile in questa build.</p>
+      ) : (
+        <div class="calendar-grid">
+          {events.map((event) => (
+            <div class="event-card">
+              <h3>{event.title}</h3>
+              <div class="event-date">{event.when}</div>
+              {event.description && <p>{event.description}</p>}
             </div>
+          ))}
+          <div>
+            <a href={googleCalendarLink}>Aggiungi al tuo Google Calendar</a>
           </div>
-        )
-      }
+        </div>
+      )}
     </main>
     <Footer />
   </body>

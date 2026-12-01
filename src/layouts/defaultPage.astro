@@ -10,9 +10,9 @@ const { lang = "it", frontmatter } = Astro.props;
 <html lang={lang}>
   <head>
     <BaseHead
-      title={frontmatter.title
-        ? `${frontmatter.title} - ${SITE_TITLE}`
-        : SITE_TITLE}
+      title={
+        frontmatter.title ? `${frontmatter.title} - ${SITE_TITLE}` : SITE_TITLE
+      }
       description={SITE_DESCRIPTION}
     />
   </head>

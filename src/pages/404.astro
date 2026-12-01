@@ -154,15 +154,23 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
     <Header />
     <main>
       <div>
-        <h1 id="nf-title" class="title">404 — Pagina non trovata</h1>
+        <h1 id="nf-title" class="title">
+          404 — Pagina non trovata
+        </h1>
         <p class="subtitle">Nel dubbio… scocca una freccia!</p>
       </div>
       <section class="notfound" aria-labelledby="nf-title">
         <div class="header">
           <div class="hud" aria-live="polite" aria-atomic="true">
-            <div class="pill">Punteggio: <span id="score">0</span></div>
-            <div class="pill">Tiri: <span id="shots">0</span></div>
-            <div class="pill">Miglior colpo: <span id="best">0</span></div>
+            <div class="pill">
+              Punteggio: <span id="score">0</span>
+            </div>
+            <div class="pill">
+              Tiri: <span id="shots">0</span>
+            </div>
+            <div class="pill">
+              Miglior colpo: <span id="best">0</span>
+            </div>
           </div>
         </div>
 
@@ -171,7 +179,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
             id="range"
             width="960"
             height="520"
-            aria-label="Campo di tiro con l'arco"></canvas>
+            aria-label="Campo di tiro con l'arco"
+          ></canvas>
           <div class="sr-only" id="live" aria-live="polite"></div>
         </div>
 
@@ -181,11 +190,15 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
             tirare.
           </div>
           <div class="btns">
-            <button class="btn" id="btn-shoot" type="button"
-              >Tira (Space)</button
-            >
-            <button class="btn" id="btn-reset" type="button">Reset</button>
-            <a class="home-link" href="/">Torna alla Home</a>
+            <button class="btn" id="btn-shoot" type="button">
+              Tira (Space)
+            </button>
+            <button class="btn" id="btn-reset" type="button">
+              Reset
+            </button>
+            <a class="home-link" href="/">
+              Torna alla Home
+            </a>
           </div>
         </div>
       </section>
