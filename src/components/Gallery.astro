@@ -26,6 +26,9 @@ const fulls = await Promise.all(
     </button>
   ))}
   <dialog class="lightbox" aria-label="Foto a tutto schermo">
+    <button type="button" class="lightbox-close" aria-label="Chiudi">
+      ✕
+    </button>
     <img alt="" />
   </dialog>
 </div>
@@ -68,6 +71,24 @@ const fulls = await Promise.all(
     max-width: 100%;
     max-height: 100%;
     border-radius: 0;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
   .lightbox.loading img {
     display: none;
