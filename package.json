@@ -7,7 +7,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "node --test \"worker/*.test.ts\"",
+    "forms:dev": "wrangler dev -c worker/wrangler.jsonc --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var TURNSTILE_HOSTNAMES:example.com --var RECIPIENTS_ISCRIZIONE:test@example.com",
+    "forms:deploy": "wrangler deploy -c worker/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -19,6 +22,7 @@
   },
   "devDependencies": {
     "prettier": "3.10.1",
-    "prettier-plugin-astro": "1.1.2"
+    "prettier-plugin-astro": "1.1.2",
+    "wrangler": "4.177.0"
   }
 }

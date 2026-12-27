@@ -29,6 +29,14 @@ repos:
         files: ^src/content/blog/.*\.(md|mdx)$
   - repo: local
     hooks:
+      - id: forms-test
+        name: Test the forms Worker
+        entry: npm test
+        language: system
+        pass_filenames: false
+        files: ^(src/forms|worker)/
+  - repo: local
+    hooks:
       - id: jpegoptim
         name: Optimize JPG images
         entry: jpegoptim

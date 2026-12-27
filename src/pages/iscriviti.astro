@@ -1,0 +1,31 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Form from "../components/Form.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { iscrizione } from "../forms/iscrizione";
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <BaseHead
+      title={`${iscrizione.title} - ${SITE_TITLE}`}
+      description={SITE_DESCRIPTION}
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>{iscrizione.title}</h1>
+      <p>
+        Compila il modulo per chiedere di diventare socio. La domanda viene
+        esaminata dal Consiglio Direttivo, che ti risponderà via email. Per
+        iscrivere un minorenne <a href="/contact/">contattaci</a>.
+      </p>
+      <Form form={iscrizione} />
+    </main>
+    <Footer />
+  </body>
+</html>
