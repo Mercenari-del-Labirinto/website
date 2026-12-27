@@ -30,7 +30,7 @@ Keeping these files up to date helps ensure consistent, reproducible and faster 
 Forms are defined once in `src/forms/` and used twice: `src/components/Form.astro`
 renders them, and the Cloudflare Worker in `worker/` validates submissions and
 emails them. Nothing is stored. The Worker answers on
-`mercenari.org/api/forms/<id>` and is deployed separately from the Pages site.
+`mercenari.org/api/forms/<id>` and is a separate project from the Pages site. Workers Builds tests and deploys it on every push to `master`.
 
 To add a form:
 
@@ -44,7 +44,7 @@ To add a form:
    npx wrangler secret put RECIPIENTS_ISCRIZIONE -c worker/wrangler.jsonc
    ```
 
-5. Deploy the Worker with `npm run forms:deploy`.
+5. Merge to `master`: the site and the Worker deploy on their own.
 
 To try forms locally, run `npm run forms:dev` and `npm run dev` together. Emails
 are simulated, and Turnstile uses Cloudflare's testing keys. Run the tests with
@@ -63,5 +63,15 @@ are simulated, and Turnstile uses Cloudflare's testing keys. Run the tests with
    ```
 
 4. Follow steps 3 and 4 above for each existing form.
+5. Connect the Worker to this repository in its **Settings > Build**:
 
-Deploy the Worker again whenever `src/forms/` or `worker/` changes.
+   | Setting        | Value                                          |
+   | -------------- | ---------------------------------------------- |
+   | Git branch     | `master`                                       |
+   | Root directory | `/`                                            |
+   | Build command  | `npm test`                                     |
+   | Deploy command | `npx wrangler deploy -c worker/wrangler.jsonc` |
+   | Preview builds | disabled                                       |
+
+Variables belong in `worker/wrangler.jsonc`: a deploy removes the ones added in
+the dashboard. Secrets are kept.
