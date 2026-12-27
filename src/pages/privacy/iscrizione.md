@@ -9,8 +9,9 @@ Informativa ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR).
 
 ## Titolare del trattamento
 
-Mercenari del Labirinto associazione sportiva dilettantistica, via del Giardino
-n. 320b, Lucca. Email: mercenaridellabirinto at gmail.com.
+Mercenari del Labirinto associazione sportiva dilettantistica, via Sarzanese
+2810, 55100 Lucca, codice fiscale 92069420468. Email: mercenaridellabirinto at
+gmail.com.
 
 ## Dati raccolti e finalità
 
