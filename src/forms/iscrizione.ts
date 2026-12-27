@@ -21,7 +21,7 @@ export const iscrizione: FormDefinition = {
   title: "Domanda di iscrizione",
   submitLabel: "Invia la domanda",
   successMessage:
-    "Domanda inviata. Il Consiglio Direttivo la esaminerà e ti risponderà via email.",
+    "Domanda inviata. Il Consiglio Direttivo la esaminerà e ti risponderà.",
   recipientsSecret: "RECIPIENTS_ISCRIZIONE",
   replyToField: "email",
   subject: (values) =>
@@ -120,11 +120,12 @@ export const iscrizione: FormDefinition = {
     },
     {
       name: "telefono",
-      label: "Telefono",
+      label: "Telefono (WhatsApp)",
       type: "tel",
       required: true,
       maxLength: 30,
       autocomplete: "tel",
+      help: "Un numero attivo su WhatsApp. Se la domanda è accolta, ti invieremo un messaggio di conferma e il link per entrare nella community WhatsApp dei soci.",
     },
     {
       name: "impegno_statuto",

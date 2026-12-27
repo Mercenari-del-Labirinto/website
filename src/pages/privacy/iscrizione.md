@@ -19,6 +19,12 @@ codice fiscale, residenza, email e telefono. Li usiamo per valutare la domanda,
 rispondere al richiedente e, se la domanda è accolta, iscriverlo nel libro degli
 associati e gestire il rapporto associativo.
 
+Le comunicazioni ai soci avvengono di norma su WhatsApp. Se la domanda è
+accolta, usiamo il numero di telefono per inviare al nuovo socio un messaggio di
+conferma e il link per entrare nella community WhatsApp dei soci. L'adesione
+alla community è facoltativa: chi non vuole farne parte riceve le comunicazioni
+via email.
+
 ## Base giuridica
 
 Il trattamento è necessario per dare seguito alla richiesta dell'interessato e
@@ -33,6 +39,10 @@ tramite Cloudflare, che lo trasmette via email e lo protegge dallo spam con il
 servizio Turnstile. La casella email è fornita da Google (Gmail). I dati dei
 soci possono essere comunicati all'ente sportivo di affiliazione per il
 tesseramento e alle autorità nei casi previsti dalla legge.
+
+Il numero di telefono è trattato anche da WhatsApp. Per chi entra nella
+community, il numero e il nome del profilo possono essere visibili agli altri
+partecipanti.
 
 Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo, con
 le garanzie previste dagli articoli 44 e seguenti del GDPR **[DA VERIFICARE per
