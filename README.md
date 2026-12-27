@@ -14,16 +14,12 @@ To start the development server run:
 npm run dev
 ```
 
-## Node / Python versions
+## Node version
 
-This project is deployed on Cloudflare Pages. Check [Cloudflare Pages tooling
-versions](https://developers.cloudflare.com/pages/configuration/build-image/)
-docs to decide which Node and Python versions to pin in your environment files.
-
-- Node version in [`.nvmrc`](.nvmrc)
-- Python version in [`.python-version`](.python-version)
-
-Keeping these files up to date helps ensure consistent, reproducible and faster build as the documented versions are the ones already cached on cloudflare build image.
+The Node version is pinned in [`.nvmrc`](.nvmrc), which both Cloudflare builds
+read. Check the build image docs for [Pages](https://developers.cloudflare.com/pages/configuration/build-image/)
+and [Workers](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+before changing it: preinstalled versions make builds faster.
 
 ## Forms
 
