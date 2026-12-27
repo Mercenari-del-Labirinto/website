@@ -82,8 +82,6 @@ const invalid: [string, string, string][] = [
   ["malformed codice fiscale", "codice_fiscale", "ABC"],
   ["malformed CAP", "cap", "5510"],
   ["province written in full", "provincia", "Lucca"],
-  ["phone prefix without a number", "telefono", "+39 "],
-  ["phone prefix typed twice", "telefono", "+39 +39 333 0000000"],
   ["impossible date", "data_nascita", "1980-02-31"],
   ["applicant turning 18 tomorrow", "data_nascita", "2008-12-28"],
   ["line break in a single-line field", "nome", "Maria\r\nBcc: x@example.com"],

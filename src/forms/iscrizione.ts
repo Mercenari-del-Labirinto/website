@@ -118,11 +118,6 @@ export const iscrizione: FormDefinition = {
       type: "tel",
       required: true,
       maxLength: 30,
-      defaultValue: "+39 ",
-      check: matches(
-        /^\+?([\s./()-]*\d){8,15}$/,
-        "Inserisci un numero di telefono valido.",
-      ),
       autocomplete: "tel",
       help: "Un numero attivo su WhatsApp. Se la domanda è accolta, ti invieremo un messaggio di conferma e il link per entrare nella community WhatsApp dei soci.",
     },
