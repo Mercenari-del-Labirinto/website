@@ -7,6 +7,7 @@ export interface FormField {
   autocomplete?: string;
   maxLength?: number;
   help?: string;
+  /** Checkboxes only: links `text`, which must appear in the label. */
   link?: { href: string; text: string };
   uppercase?: boolean;
   /** Returns an error message, or undefined when the value is valid. */

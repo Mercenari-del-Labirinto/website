@@ -17,6 +17,9 @@ const siteKey =
     <form class="site-form" action={`/api/forms/${form.id}`} method="post">
       {form.fields.map((field) => {
         const id = `${form.id}-${field.name}`;
+        const [before, after] = field.link
+          ? field.label.split(field.link.text)
+          : [field.label];
         const attributes = {
           id,
           name: field.name,
@@ -28,7 +31,15 @@ const siteKey =
             {field.type === "checkbox" ? (
               <label for={id} class="checkbox">
                 <input type="checkbox" {...attributes} />
-                <span>{field.label}</span>
+                <span>
+                  {before}
+                  {field.link && (
+                    <a href={field.link.href} target="_blank">
+                      {field.link.text}
+                    </a>
+                  )}
+                  {after}
+                </span>
               </label>
             ) : (
               <label for={id}>
@@ -55,14 +66,7 @@ const siteKey =
                 {...attributes}
               />
             )}
-            <small id={`${id}-help`}>
-              {field.help}
-              {field.link && (
-                <a href={field.link.href} target="_blank">
-                  {field.link.text}
-                </a>
-              )}
-            </small>
+            <small id={`${id}-help`}>{field.help}</small>
             <small id={`${id}-error`} class="error" data-error={field.name} />
           </div>
         );

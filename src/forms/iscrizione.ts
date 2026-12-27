@@ -127,14 +127,17 @@ export const iscrizione: FormDefinition = {
         "Chiedo di essere ammesso come socio e mi impegno a rispettare lo statuto, i regolamenti e le delibere dell'associazione.",
       type: "checkbox",
       required: true,
-      link: { href: "/statuto/", text: "Leggi lo statuto" },
+      link: { href: "/statuto/", text: "statuto" },
     },
     {
       name: "presa_visione_privacy",
       label: "Ho letto l'informativa sul trattamento dei dati personali.",
       type: "checkbox",
       required: true,
-      link: { href: "/privacy/iscrizione/", text: "Leggi l'informativa" },
+      link: {
+        href: "/privacy/iscrizione/",
+        text: "informativa sul trattamento dei dati personali",
+      },
     },
   ],
 };

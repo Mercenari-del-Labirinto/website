@@ -143,5 +143,8 @@ test("every form definition is usable", () => {
     const replyTo = form.fields.find((f) => f.name === form.replyToField);
     assert.equal(replyTo?.type, "email");
     assert.equal(replyTo?.required, true);
+    for (const { label, link } of form.fields) {
+      if (link) assert.ok(label.includes(link.text), link.text);
+    }
   }
 });
