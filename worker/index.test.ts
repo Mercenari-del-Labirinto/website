@@ -75,6 +75,32 @@ test("emails a valid submission to the form's recipients", async () => {
   assert.doesNotMatch(message.text, /token/);
 });
 
+test("asks for a reply on WhatsApp when the email is missing", async () => {
+  const response = await submit({ email: "" });
+  assert.equal(response.status, 200);
+  const { message: shown } = (await response.json()) as { message: string };
+  assert.match(shown, /su WhatsApp/);
+  const message = send.mock.calls[0].arguments[0];
+  assert.equal("replyTo" in message, false);
+  assert.match(message.text, /non ha indicato un indirizzo email/);
+});
+
+test("promises a reply by email when the phone is missing", async () => {
+  const response = await submit({ telefono: "" });
+  assert.equal(response.status, 200);
+  const { message: shown } = (await response.json()) as { message: string };
+  assert.match(shown, /via email/);
+  const message = send.mock.calls[0].arguments[0];
+  assert.equal(message.replyTo, "maria@example.com");
+});
+
+test("rejects an application without email and phone", async () => {
+  const response = await submit({ email: "", telefono: "" });
+  assert.equal(response.status, 422);
+  const { errors } = (await response.json()) as { errors: object };
+  assert.deepEqual(Object.keys(errors), ["email"]);
+});
+
 const invalid: [string, string, string][] = [
   ["missing required text", "nome", "  "],
   ["unaccepted required checkbox", "impegno_statuto", ""],
@@ -142,7 +168,6 @@ test("every form definition is usable", () => {
     assert.match(form.recipientsSecret, /^RECIPIENTS_/);
     const replyTo = form.fields.find((f) => f.name === form.replyToField);
     assert.equal(replyTo?.type, "email");
-    assert.equal(replyTo?.required, true);
     for (const { label, link } of form.fields) {
       if (link) assert.ok(label.includes(link.text), link.text);
     }

@@ -21,8 +21,12 @@ export const iscrizione: FormDefinition = {
   id: "iscrizione",
   title: "Domanda di iscrizione",
   submitLabel: "Invia la domanda",
-  successMessage:
-    "Domanda inviata. Il Consiglio Direttivo la esaminerà e ti risponderà.",
+  successMessage: (values) =>
+    `Domanda inviata! Il Consiglio Direttivo la esaminerà e ti risponderà ${values.telefono ? "su WhatsApp" : "via email"}. Se è accolta, riceverai anche il link alla community WhatsApp dei soci.`,
+  requireOneOf: {
+    fields: ["email", "telefono"],
+    message: "Indica almeno un contatto: email o telefono.",
+  },
   recipientsSecret: "RECIPIENTS_ISCRIZIONE",
   replyToField: "email",
   subject: (values) =>
@@ -109,14 +113,13 @@ export const iscrizione: FormDefinition = {
       name: "email",
       label: "Email",
       type: "email",
-      required: true,
       autocomplete: "email",
+      help: "Indica almeno un contatto: email o telefono.",
     },
     {
       name: "telefono",
       label: "Telefono (WhatsApp)",
       type: "tel",
-      required: true,
       maxLength: 30,
       autocomplete: "tel",
       help: "Un numero attivo su WhatsApp. Se la domanda è accolta, ti invieremo un messaggio di conferma e il link per entrare nella community WhatsApp dei soci.",

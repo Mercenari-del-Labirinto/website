@@ -45,7 +45,9 @@ const siteKey =
             ) : (
               <label for={id}>
                 {field.label}
-                {!field.required && " (facoltativo)"}
+                {!field.required &&
+                  !form.requireOneOf?.fields.includes(field.name) &&
+                  " (facoltativo)"}
               </label>
             )}
             {field.type === "textarea" && (

@@ -17,7 +17,7 @@ export interface FormsEnv {
 interface EmailMessage {
   from: { email: string; name: string };
   to: string[];
-  replyTo: string;
+  replyTo?: string;
   subject: string;
   text: string;
 }
@@ -83,6 +83,11 @@ function emailText(form: FormDefinition, values: FormValues, now: Date) {
   return [
     `${form.title}, ricevuta il ${received} da mercenari.org.`,
     ...(form.note ? [form.note(now)] : []),
+    ...(values[form.replyToField]
+      ? []
+      : [
+          "Chi ha inviato il modulo non ha indicato un indirizzo email: non rispondere a questo messaggio, usa gli altri contatti.",
+        ]),
     lines.join("\n"),
   ].join("\n\n");
 }
@@ -118,10 +123,11 @@ export default {
       }
       const to = splitList(env[form.recipientsSecret]);
       if (to.length === 0) throw new Error(`${form.recipientsSecret} is empty`);
+      const replyTo = values[form.replyToField];
       await env.EMAIL.send({
         from: { email: env.FROM_ADDRESS, name: SITE_TITLE },
         to,
-        replyTo: values[form.replyToField],
+        ...(replyTo && { replyTo }),
         subject: form.subject(values),
         text: emailText(form, values, now),
       });
@@ -131,6 +137,6 @@ export default {
       console.error({ form: form.id, error: code ?? name });
       return fail(502, "Invio non riuscito. Riprova tra qualche minuto.");
     }
-    return Response.json({ message: form.successMessage });
+    return Response.json({ message: form.successMessage(values) });
   },
 };
