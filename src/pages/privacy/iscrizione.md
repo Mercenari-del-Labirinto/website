@@ -16,15 +16,15 @@ gmail.com.
 ## Dati raccolti e finalità
 
 Raccogliamo i dati inseriti nel modulo: nome e cognome, data e luogo di nascita,
-codice fiscale, residenza, email e telefono. Li usiamo per valutare la domanda,
-rispondere al richiedente e, se la domanda è accolta, iscriverlo nel libro degli
-associati e gestire il rapporto associativo.
+codice fiscale, residenza e almeno un contatto tra email e telefono. Li usiamo
+per valutare la domanda, rispondere al richiedente e, se la domanda è accolta,
+iscriverlo nel libro degli associati e gestire il rapporto associativo.
 
 Le comunicazioni ai soci avvengono di norma su WhatsApp. Se la domanda è
-accolta, usiamo il numero di telefono per inviare al nuovo socio un messaggio di
-conferma e il link per entrare nella community WhatsApp dei soci. L'adesione
-alla community è facoltativa: chi non vuole farne parte riceve le comunicazioni
-via email.
+accolta, inviamo al nuovo socio un messaggio di conferma e il link per entrare
+nella community WhatsApp dei soci, su WhatsApp se ha indicato il numero di
+telefono, altrimenti via email. L'adesione alla community è facoltativa: chi non
+vuole farne parte riceve le comunicazioni singolarmente, via email o WhatsApp.
 
 ## Base giuridica
 
@@ -41,9 +41,9 @@ servizio Turnstile. La casella email è fornita da Google (Gmail). I dati dei
 soci possono essere comunicati all'ente sportivo di affiliazione per il
 tesseramento e alle autorità nei casi previsti dalla legge.
 
-Il numero di telefono è trattato anche da WhatsApp. Per chi entra nella
-community, il numero e il nome del profilo possono essere visibili agli altri
-partecipanti.
+Il numero di telefono, se indicato, è trattato anche da WhatsApp. Per chi entra
+nella community, il numero e il nome del profilo possono essere visibili agli
+altri partecipanti.
 
 Cloudflare, Google e WhatsApp possono trattare i dati anche negli Stati Uniti e
 in altri Paesi fuori dallo Spazio economico europeo. Per gli Stati Uniti

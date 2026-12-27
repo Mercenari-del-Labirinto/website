@@ -8,8 +8,8 @@ export interface FormField {
   inputmode?: "numeric";
   maxLength?: number;
   help?: string;
-  /** Checkboxes only: links `text`, which must appear in the label. */
-  link?: { href: string; text: string };
+  /** Checkboxes only: links each `text`, in the order they have in the label. */
+  links?: { href: string; text: string }[];
   uppercase?: boolean;
   /** Returns an error message, or undefined when the value is valid. */
   check?: (value: string, now: Date) => string | undefined;
@@ -22,11 +22,13 @@ export interface FormDefinition {
   id: string;
   title: string;
   submitLabel: string;
-  successMessage: string;
+  successMessage: (values: FormValues) => string;
   fields: FormField[];
   /** Worker secret holding the comma-separated recipient addresses. */
   recipientsSecret: `RECIPIENTS_${string}`;
-  /** Name of the email field used as Reply-To. */
+  /** Fields that cannot all be empty; none of them should be `required`. */
+  requireOneOf?: { fields: string[]; message: string };
+  /** Name of the email field used as Reply-To, when filled in. */
   replyToField: string;
   subject: (values: FormValues) => string;
   /** Extra text for the recipients, placed above the submitted data. */

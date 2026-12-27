@@ -1,10 +1,18 @@
+import { validate } from "stdnum/it/codicefiscale";
 import { addDays, formatItalian, romeDate } from "./dates.ts";
 import type { FormDefinition } from "./types.ts";
 import { matches } from "./validate.ts";
 
-// Letters may replace digits when two people would share the same code.
-const CODICE_FISCALE =
-  /^[A-Z]{6}[\dLMNPQRSTUV]{2}[ABCDEHLMPRST][\dLMNPQRSTUV]{2}[A-Z][\dLMNPQRSTUV]{3}[A-Z]$/;
+function checkCodiceFiscale(value: string): string | undefined {
+  const result = validate(value);
+  // The library also accepts the numeric codes of companies.
+  if (!result.isValid || !result.isIndividual) {
+    return "Inserisci un codice fiscale valido.";
+  }
+}
+
+// Article 5 of the statute: a refusal must be notified within sixty days.
+const REPLY_DAYS = 60;
 
 function checkAdult(birthDate: string, now: Date): string | undefined {
   const today = romeDate(now);
@@ -21,15 +29,18 @@ export const iscrizione: FormDefinition = {
   id: "iscrizione",
   title: "Domanda di iscrizione",
   submitLabel: "Invia la domanda",
-  successMessage:
-    "Domanda inviata. Il Consiglio Direttivo la esaminerà e ti risponderà.",
+  successMessage: (values) =>
+    `Domanda inviata! Il Consiglio Direttivo la esaminerà e ti risponderà entro ${REPLY_DAYS} giorni ${values.telefono ? "su WhatsApp" : "via email"}. Se è accolta, riceverai anche il link alla community WhatsApp dei soci.`,
+  requireOneOf: {
+    fields: ["email", "telefono"],
+    message: "Indica almeno un contatto: email o telefono.",
+  },
   recipientsSecret: "RECIPIENTS_ISCRIZIONE",
   replyToField: "email",
   subject: (values) =>
     `Domanda di iscrizione: ${values.nome} ${values.cognome}`,
-  // Article 5 of the statute: a refusal must be notified within sixty days.
   note: (now) =>
-    `Un eventuale diniego motivato va comunicato per iscritto entro il ${formatItalian(addDays(romeDate(now), 60))} (art. 5 dello statuto).`,
+    `Un eventuale diniego motivato va comunicato per iscritto entro il ${formatItalian(addDays(romeDate(now), REPLY_DAYS))} (art. 5 dello statuto).`,
   fields: [
     {
       name: "nome",
@@ -67,7 +78,7 @@ export const iscrizione: FormDefinition = {
       required: true,
       maxLength: 16,
       uppercase: true,
-      check: matches(CODICE_FISCALE, "Inserisci un codice fiscale valido."),
+      check: checkCodiceFiscale,
     },
     {
       name: "indirizzo",
@@ -109,14 +120,13 @@ export const iscrizione: FormDefinition = {
       name: "email",
       label: "Email",
       type: "email",
-      required: true,
       autocomplete: "email",
+      help: "Indica almeno un contatto: email o telefono.",
     },
     {
       name: "telefono",
       label: "Telefono (WhatsApp)",
       type: "tel",
-      required: true,
       maxLength: 30,
       autocomplete: "tel",
       help: "Un numero attivo su WhatsApp. Se la domanda è accolta, ti invieremo un messaggio di conferma e il link per entrare nella community WhatsApp dei soci.",
@@ -124,20 +134,25 @@ export const iscrizione: FormDefinition = {
     {
       name: "impegno_statuto",
       label:
-        "Chiedo di essere ammesso come socio e mi impegno a rispettare lo statuto, i regolamenti e le delibere dell'associazione.",
+        "Chiedo di essere ammesso come socio e mi impegno a rispettare lo statuto, le norme di safeguarding, i regolamenti e le delibere dell'associazione.",
       type: "checkbox",
       required: true,
-      link: { href: "/statuto/", text: "statuto" },
+      links: [
+        { href: "/statuto/", text: "statuto" },
+        { href: "/safeguarding/", text: "norme di safeguarding" },
+      ],
     },
     {
       name: "presa_visione_privacy",
       label: "Ho letto l'informativa sul trattamento dei dati personali.",
       type: "checkbox",
       required: true,
-      link: {
-        href: "/privacy/iscrizione/",
-        text: "informativa sul trattamento dei dati personali",
-      },
+      links: [
+        {
+          href: "/privacy/iscrizione/",
+          text: "informativa sul trattamento dei dati personali",
+        },
+      ],
     },
   ],
 };

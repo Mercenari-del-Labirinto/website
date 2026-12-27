@@ -58,5 +58,9 @@ export function validate(
     const error = checkField(field, value, now);
     if (error) errors[field.name] = error;
   }
+  const { fields = [], message = "" } = form.requireOneOf ?? {};
+  if (fields.length > 0 && fields.every((name) => !values[name])) {
+    errors[fields[0]] = message;
+  }
   return { values, errors };
 }
