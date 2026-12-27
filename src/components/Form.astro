@@ -62,6 +62,7 @@ const siteKey =
               <input
                 type={field.type}
                 autocomplete={field.autocomplete}
+                inputmode={field.inputmode}
                 maxlength={field.type === "date" ? undefined : maxLength(field)}
                 {...attributes}
               />

@@ -85,6 +85,7 @@ export const iscrizione: FormDefinition = {
       required: true,
       maxLength: 5,
       autocomplete: "postal-code",
+      inputmode: "numeric",
       check: matches(/^\d{5}$/, "Inserisci un CAP di 5 cifre."),
     },
     {
