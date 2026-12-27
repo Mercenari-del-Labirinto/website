@@ -45,9 +45,15 @@ Il numero di telefono è trattato anche da WhatsApp. Per chi entra nella
 community, il numero e il nome del profilo possono essere visibili agli altri
 partecipanti.
 
-Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo, con
-le garanzie previste dagli articoli 44 e seguenti del GDPR **[DA VERIFICARE per
-ciascun fornitore]**.
+Cloudflare, Google e WhatsApp possono trattare i dati anche negli Stati Uniti e
+in altri Paesi fuori dallo Spazio economico europeo. Per gli Stati Uniti
+dichiarano di aderire al Data Privacy Framework UE-USA, che la Commissione
+europea ha riconosciuto adeguato (art. 45 del GDPR). Negli altri casi dichiarano
+di basarsi su altre decisioni di adeguatezza o sulle clausole contrattuali tipo
+(art. 46). I dettagli sono nei documenti di
+[Cloudflare](https://www.cloudflare.com/cloudflare-customer-dpa/),
+[Google](https://policies.google.com/privacy/frameworks?hl=it) e
+[WhatsApp](https://www.whatsapp.com/legal/privacy-policy-eea?lang=it).
 
 ## Conservazione
 
