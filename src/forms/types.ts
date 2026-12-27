@@ -23,7 +23,7 @@ export interface FormDefinition {
   successMessage: string;
   fields: FormField[];
   /** Worker secret holding the comma-separated recipient addresses. */
-  recipientsSecret: string;
+  recipientsSecret: `RECIPIENTS_${string}`;
   /** Name of the email field used as Reply-To. */
   replyToField: string;
   subject: (values: FormValues) => string;

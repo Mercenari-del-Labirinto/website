@@ -1,14 +1,7 @@
 import type { FormDefinition, FormField, FormValues } from "./types.ts";
 
-export const DEFAULT_MAX_LENGTH = { line: 200, textarea: 5000 };
-
 export function maxLength(field: FormField): number {
-  return (
-    field.maxLength ??
-    (field.type === "textarea"
-      ? DEFAULT_MAX_LENGTH.textarea
-      : DEFAULT_MAX_LENGTH.line)
-  );
+  return field.maxLength ?? (field.type === "textarea" ? 5000 : 200);
 }
 
 function isRealDate(value: string): boolean {

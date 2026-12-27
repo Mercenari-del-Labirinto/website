@@ -1,3 +1,4 @@
+import { SITE_LOCALE, SITE_TITLE } from "../src/consts.ts";
 import { formatItalian } from "../src/forms/dates.ts";
 import { forms } from "../src/forms/index.ts";
 import type { FormDefinition, FormValues } from "../src/forms/types.ts";
@@ -78,7 +79,7 @@ function emailText(form: FormDefinition, values: FormValues, now: Date) {
     const shown = field.type === "date" && value ? formatItalian(value) : value;
     return `${field.label}: ${shown || "-"}`;
   });
-  const received = now.toLocaleString("it-IT", { timeZone: "Europe/Rome" });
+  const received = now.toLocaleString(SITE_LOCALE, { timeZone: "Europe/Rome" });
   return [
     `${form.title}, ricevuta il ${received} da mercenari.org.`,
     ...(form.note ? [form.note(now)] : []),
@@ -115,12 +116,10 @@ export default {
       if (!(await isHuman(data.get("cf-turnstile-response"), form, env))) {
         return fail(403, "Verifica anti-spam non riuscita. Riprova.");
       }
-      const to = splitList(
-        env[form.recipientsSecret as `RECIPIENTS_${string}`],
-      );
+      const to = splitList(env[form.recipientsSecret]);
       if (to.length === 0) throw new Error(`${form.recipientsSecret} is empty`);
       await env.EMAIL.send({
-        from: { email: env.FROM_ADDRESS, name: "Mercenari del Labirinto" },
+        from: { email: env.FROM_ADDRESS, name: SITE_TITLE },
         to,
         replyTo: values[form.replyToField],
         subject: form.subject(values),

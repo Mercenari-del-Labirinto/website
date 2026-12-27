@@ -47,7 +47,7 @@ const siteKey =
                 ))}
               </select>
             )}
-            {["text", "email", "tel", "date"].includes(field.type) && (
+            {!["checkbox", "textarea", "select"].includes(field.type) && (
               <input
                 type={field.type}
                 autocomplete={field.autocomplete}
@@ -94,15 +94,10 @@ const siteKey =
 )}
 
 <script>
-  const form = document.querySelector<HTMLFormElement>(".site-form");
-  const status = document.querySelector<HTMLElement>(".form-status");
-
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  async function submit(form: HTMLFormElement, status: HTMLElement) {
     const button = form.querySelector("button")!;
     button.disabled = true;
-    status!.textContent = "Invio in corso…";
-    let sent = false;
+    status.textContent = "Invio in corso…";
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -111,8 +106,12 @@ const siteKey =
         ),
       });
       const result = await response.json();
-      sent = response.ok;
-      status!.textContent = result.message;
+      status.textContent = result.message;
+      if (response.ok) {
+        form.remove();
+        status.focus();
+        return;
+      }
       let firstInvalid: HTMLElement | undefined;
       for (const slot of form.querySelectorAll<HTMLElement>("[data-error]")) {
         const name = slot.dataset.error!;
@@ -124,17 +123,20 @@ const siteKey =
       }
       firstInvalid?.focus();
     } catch {
-      status!.textContent = "Invio non riuscito. Riprova tra qualche minuto.";
-    }
-    if (sent) {
-      form.remove();
-      status!.focus();
-      return;
+      status.textContent = "Invio non riuscito. Riprova tra qualche minuto.";
     }
     // A Turnstile token can be verified only once.
-    (window as any).turnstile?.reset();
+    (window as any).turnstile?.reset(form.querySelector(".cf-turnstile"));
     button.disabled = false;
-  });
+  }
+
+  for (const form of document.querySelectorAll<HTMLFormElement>(".site-form")) {
+    const status = form.nextElementSibling as HTMLElement;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submit(form, status);
+    });
+  }
 </script>
 
 <style>
