@@ -6,6 +6,9 @@ import { matches } from "./validate.ts";
 const CODICE_FISCALE =
   /^[A-Z]{6}[\dLMNPQRSTUV]{2}[ABCDEHLMPRST][\dLMNPQRSTUV]{2}[A-Z][\dLMNPQRSTUV]{3}[A-Z]$/;
 
+// Article 5 of the statute: a refusal must be notified within sixty days.
+const REPLY_DAYS = 60;
+
 function checkAdult(birthDate: string, now: Date): string | undefined {
   const today = romeDate(now);
   const adultBirthDate = `${Number(today.slice(0, 4)) - 18}${today.slice(4)}`;
@@ -22,7 +25,7 @@ export const iscrizione: FormDefinition = {
   title: "Domanda di iscrizione",
   submitLabel: "Invia la domanda",
   successMessage: (values) =>
-    `Domanda inviata! Il Consiglio Direttivo la esaminerà e ti risponderà ${values.telefono ? "su WhatsApp" : "via email"}. Se è accolta, riceverai anche il link alla community WhatsApp dei soci.`,
+    `Domanda inviata! Il Consiglio Direttivo la esaminerà e ti risponderà entro ${REPLY_DAYS} giorni ${values.telefono ? "su WhatsApp" : "via email"}. Se è accolta, riceverai anche il link alla community WhatsApp dei soci.`,
   requireOneOf: {
     fields: ["email", "telefono"],
     message: "Indica almeno un contatto: email o telefono.",
@@ -31,9 +34,8 @@ export const iscrizione: FormDefinition = {
   replyToField: "email",
   subject: (values) =>
     `Domanda di iscrizione: ${values.nome} ${values.cognome}`,
-  // Article 5 of the statute: a refusal must be notified within sixty days.
   note: (now) =>
-    `Un eventuale diniego motivato va comunicato per iscritto entro il ${formatItalian(addDays(romeDate(now), 60))} (art. 5 dello statuto).`,
+    `Un eventuale diniego motivato va comunicato per iscritto entro il ${formatItalian(addDays(romeDate(now), REPLY_DAYS))} (art. 5 dello statuto).`,
   fields: [
     {
       name: "nome",

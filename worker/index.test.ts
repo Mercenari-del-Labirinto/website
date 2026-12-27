@@ -79,7 +79,7 @@ test("asks for a reply on WhatsApp when the email is missing", async () => {
   const response = await submit({ email: "" });
   assert.equal(response.status, 200);
   const { message: shown } = (await response.json()) as { message: string };
-  assert.match(shown, /su WhatsApp/);
+  assert.match(shown, /entro 60 giorni su WhatsApp/);
   const message = send.mock.calls[0].arguments[0];
   assert.equal("replyTo" in message, false);
   assert.match(message.text, /non ha indicato un indirizzo email/);
@@ -89,7 +89,7 @@ test("promises a reply by email when the phone is missing", async () => {
   const response = await submit({ telefono: "" });
   assert.equal(response.status, 200);
   const { message: shown } = (await response.json()) as { message: string };
-  assert.match(shown, /via email/);
+  assert.match(shown, /entro 60 giorni via email/);
   const message = send.mock.calls[0].arguments[0];
   assert.equal(message.replyTo, "maria@example.com");
 });
