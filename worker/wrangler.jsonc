@@ -1,0 +1,26 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "mercenari-forms",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mercenari.org/api/forms/*", "zone_name": "mercenari.org" },
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["moduli@mail.mercenari.org"],
+    },
+  ],
+  "vars": {
+    "FROM_ADDRESS": "moduli@mail.mercenari.org",
+    "TURNSTILE_HOSTNAMES": "mercenari.org",
+  },
+  // Invocation logs would store the IP address of everyone submitting a form.
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+  },
+}

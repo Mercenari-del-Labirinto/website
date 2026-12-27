@@ -1,0 +1,177 @@
+---
+import type { FormDefinition } from "../forms/types";
+import { maxLength } from "../forms/validate";
+
+interface Props {
+  form: FormDefinition;
+}
+const { form } = Astro.props;
+const TESTING_SITE_KEY = "1x00000000000000000000AA";
+const siteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ||
+  (import.meta.env.DEV ? TESTING_SITE_KEY : undefined);
+---
+
+{siteKey ? (
+  <>
+    <form class="site-form" action={`/api/forms/${form.id}`} method="post">
+      {form.fields.map((field) => {
+        const id = `${form.id}-${field.name}`;
+        const [before, after] = field.link
+          ? field.label.split(field.link.text)
+          : [field.label];
+        const attributes = {
+          id,
+          name: field.name,
+          required: field.required,
+          "aria-describedby": `${id}-help ${id}-error`,
+        };
+        return (
+          <div class="field">
+            {field.type === "checkbox" ? (
+              <label for={id} class="checkbox">
+                <input type="checkbox" {...attributes} />
+                <span>
+                  {before}
+                  {field.link && (
+                    <a href={field.link.href} target="_blank">
+                      {field.link.text}
+                    </a>
+                  )}
+                  {after}
+                </span>
+              </label>
+            ) : (
+              <label for={id}>
+                {field.label}
+                {!field.required && " (facoltativo)"}
+              </label>
+            )}
+            {field.type === "textarea" && (
+              <textarea rows="5" maxlength={maxLength(field)} {...attributes} />
+            )}
+            {field.type === "select" && (
+              <select {...attributes}>
+                <option value="">Scegli…</option>
+                {field.options?.map((option) => (
+                  <option>{option}</option>
+                ))}
+              </select>
+            )}
+            {!["checkbox", "textarea", "select"].includes(field.type) && (
+              <input
+                type={field.type}
+                autocomplete={field.autocomplete}
+                inputmode={field.inputmode}
+                maxlength={field.type === "date" ? undefined : maxLength(field)}
+                {...attributes}
+              />
+            )}
+            <small id={`${id}-help`}>{field.help}</small>
+            <small id={`${id}-error`} class="error" data-error={field.name} />
+          </div>
+        );
+      })}
+      <div
+        class="cf-turnstile"
+        data-sitekey={siteKey}
+        data-action={form.id}
+        data-language="it"
+      />
+      <button type="submit">{form.submitLabel}</button>
+    </form>
+    <p class="form-status" role="status" tabindex="-1" />
+    <noscript>
+      <p>Per inviare il modulo è necessario attivare JavaScript.</p>
+    </noscript>
+    <script
+      is:inline
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    />
+  </>
+) : (
+  <p>
+    Il modulo online non è al momento disponibile.{" "}
+    <a href="/contact/">Contattaci</a>.
+  </p>
+)}
+
+<script>
+  async function submit(form: HTMLFormElement, status: HTMLElement) {
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    status.textContent = "Invio in corso…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new URLSearchParams(
+          new FormData(form) as unknown as Record<string, string>,
+        ),
+      });
+      const result = await response.json();
+      status.textContent = result.message;
+      if (response.ok) {
+        form.remove();
+        status.focus();
+        return;
+      }
+      let firstInvalid: HTMLElement | undefined;
+      for (const slot of form.querySelectorAll<HTMLElement>("[data-error]")) {
+        const name = slot.dataset.error!;
+        const error = result.errors?.[name];
+        const input = form.elements.namedItem(name) as HTMLElement;
+        slot.textContent = error ?? "";
+        input.setAttribute("aria-invalid", String(Boolean(error)));
+        if (error) firstInvalid ??= input;
+      }
+      firstInvalid?.focus();
+    } catch {
+      status.textContent = "Invio non riuscito. Riprova tra qualche minuto.";
+    }
+    // A Turnstile token can be verified only once.
+    (window as any).turnstile?.reset(form.querySelector(".cf-turnstile"));
+    button.disabled = false;
+  }
+
+  for (const form of document.querySelectorAll<HTMLFormElement>(".site-form")) {
+    const status = form.nextElementSibling as HTMLElement;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submit(form, status);
+    });
+  }
+</script>
+
+<style>
+  .field {
+    margin-bottom: 1.25em;
+  }
+  label,
+  small {
+    display: block;
+  }
+  .checkbox {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6em;
+    font: inherit;
+  }
+  .error {
+    color: #b00020;
+  }
+  button {
+    margin-top: 1em;
+    padding: 0.6em 1.2em;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
