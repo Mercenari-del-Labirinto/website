@@ -175,8 +175,13 @@ test("every form definition is usable", () => {
     assert.match(form.recipientsSecret, /^RECIPIENTS_/);
     const replyTo = form.fields.find((f) => f.name === form.replyToField);
     assert.equal(replyTo?.type, "email");
-    for (const { label, link } of form.fields) {
-      if (link) assert.ok(label.includes(link.text), link.text);
+    for (const { label, links = [] } of form.fields) {
+      let end = 0;
+      for (const { text } of links) {
+        const start = label.indexOf(text, end);
+        assert.notEqual(start, -1, `"${text}" is missing or out of order`);
+        end = start + text.length;
+      }
     }
   }
 });
