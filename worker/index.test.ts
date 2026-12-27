@@ -9,7 +9,7 @@ const valid = {
   cognome: "Rossi",
   data_nascita: "1980-01-01",
   luogo_nascita: "Lucca (LU)",
-  codice_fiscale: "rssmra80a41e715x",
+  codice_fiscale: "rssmra80a41e715n",
   indirizzo: "Via Roma 1",
   cap: "55100",
   comune: "Lucca",
@@ -68,7 +68,7 @@ test("emails a valid submission to the form's recipients", async () => {
   assert.deepEqual(message.to, ["uno@example.org", "due@example.org"]);
   assert.equal(message.replyTo, "maria@example.com");
   assert.equal(message.subject, "Domanda di iscrizione: Maria Rossi");
-  assert.match(message.text, /Codice fiscale: RSSMRA80A41E715X/);
+  assert.match(message.text, /Codice fiscale: RSSMRA80A41E715N/);
   assert.match(message.text, /CAP: 55100\nComune: Lucca\nProvincia: LU\n/);
   assert.match(message.text, /Data di nascita: 01\/01\/1980/);
   assert.match(message.text, /entro il 25\/02\/2027/);
@@ -106,6 +106,8 @@ const invalid: [string, string, string][] = [
   ["unaccepted required checkbox", "impegno_statuto", ""],
   ["malformed email", "email", "maria"],
   ["malformed codice fiscale", "codice_fiscale", "ABC"],
+  ["codice fiscale with a typo", "codice_fiscale", "RSSMRA80A41E715X"],
+  ["codice fiscale of a company", "codice_fiscale", "00743110157"],
   ["malformed CAP", "cap", "5510"],
   ["province written in full", "provincia", "Lucca"],
   ["impossible date", "data_nascita", "1980-02-31"],
@@ -125,6 +127,11 @@ for (const [description, field, value] of invalid) {
 
 test("accepts an applicant turning 18 today", async () => {
   assert.equal((await submit({ data_nascita: "2008-12-27" })).status, 200);
+});
+
+test("accepts a codice fiscale with letters in place of digits", async () => {
+  const response = await submit({ codice_fiscale: "RSSMRA80A41E71RI" });
+  assert.equal(response.status, 200);
 });
 
 const untrusted: [string, object][] = [

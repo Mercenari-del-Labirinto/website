@@ -18,7 +18,8 @@
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13",
     "node-ical": "^0.27.7",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "stdnum": "^1.18.0"
   },
   "devDependencies": {
     "prettier": "3.10.1",

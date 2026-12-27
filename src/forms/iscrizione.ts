@@ -1,10 +1,15 @@
+import { validate } from "stdnum/it/codicefiscale";
 import { addDays, formatItalian, romeDate } from "./dates.ts";
 import type { FormDefinition } from "./types.ts";
 import { matches } from "./validate.ts";
 
-// Letters may replace digits when two people would share the same code.
-const CODICE_FISCALE =
-  /^[A-Z]{6}[\dLMNPQRSTUV]{2}[ABCDEHLMPRST][\dLMNPQRSTUV]{2}[A-Z][\dLMNPQRSTUV]{3}[A-Z]$/;
+function checkCodiceFiscale(value: string): string | undefined {
+  const result = validate(value);
+  // The library also accepts the numeric codes of companies.
+  if (!result.isValid || !result.isIndividual) {
+    return "Inserisci un codice fiscale valido.";
+  }
+}
 
 // Article 5 of the statute: a refusal must be notified within sixty days.
 const REPLY_DAYS = 60;
@@ -73,7 +78,7 @@ export const iscrizione: FormDefinition = {
       required: true,
       maxLength: 16,
       uppercase: true,
-      check: matches(CODICE_FISCALE, "Inserisci un codice fiscale valido."),
+      check: checkCodiceFiscale,
     },
     {
       name: "indirizzo",
