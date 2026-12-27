@@ -51,7 +51,6 @@ export const iscrizione: FormDefinition = {
       type: "date",
       required: true,
       autocomplete: "bday",
-      help: "Il modulo online è riservato ai maggiorenni.",
       check: checkAdult,
     },
     {

@@ -15,6 +15,7 @@ const siteKey =
 {siteKey ? (
   <>
     <form class="site-form" action={`/api/forms/${form.id}`} method="post">
+      <slot />
       {form.fields.map((field) => {
         const id = `${form.id}-${field.name}`;
         const [before, after] = field.link

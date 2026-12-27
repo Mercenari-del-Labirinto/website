@@ -6,10 +6,11 @@ import DefaultPage from "../layouts/defaultPage.astro";
 
 <DefaultPage frontmatter={{ title: iscrizione.title }}>
   <h1>{iscrizione.title}</h1>
-  <p>
-    Compila il modulo per chiedere di diventare socio. La domanda viene
-    esaminata dal Consiglio Direttivo, che ti risponderà. Per iscrivere un
-    minorenne, o se risiedi all'estero, <a href="/contact/">contattaci</a>.
-  </p>
-  <Form form={iscrizione} />
+  <Form form={iscrizione}>
+    <p>
+      Compila il modulo per chiedere di diventare socio. La domanda viene
+      esaminata dal Consiglio Direttivo, che ti risponderà. Per iscrivere un
+      minorenne, <a href="/contact/">contattaci</a>.
+    </p>
+  </Form>
 </DefaultPage>
