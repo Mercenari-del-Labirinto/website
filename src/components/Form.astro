@@ -18,9 +18,14 @@ const siteKey =
       <slot />
       {form.fields.map((field) => {
         const id = `${form.id}-${field.name}`;
-        const [before, after] = field.link
-          ? field.label.split(field.link.text)
-          : [field.label];
+        const links = field.links ?? [];
+        let rest = field.label;
+        const linkedText = links.map(({ href, text }) => {
+          const start = rest.indexOf(text);
+          const before = rest.slice(0, start);
+          rest = rest.slice(start + text.length);
+          return { before, href, text };
+        });
         const attributes = {
           id,
           name: field.name,
@@ -33,13 +38,15 @@ const siteKey =
               <label for={id} class="checkbox">
                 <input type="checkbox" {...attributes} />
                 <span>
-                  {before}
-                  {field.link && (
-                    <a href={field.link.href} target="_blank">
-                      {field.link.text}
-                    </a>
-                  )}
-                  {after}
+                  {linkedText.map(({ before, href, text }) => (
+                    <>
+                      {before}
+                      <a href={href} target="_blank">
+                        {text}
+                      </a>
+                    </>
+                  ))}
+                  {rest}
                 </span>
               </label>
             ) : (

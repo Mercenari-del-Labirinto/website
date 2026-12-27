@@ -134,20 +134,25 @@ export const iscrizione: FormDefinition = {
     {
       name: "impegno_statuto",
       label:
-        "Chiedo di essere ammesso come socio e mi impegno a rispettare lo statuto, i regolamenti e le delibere dell'associazione.",
+        "Chiedo di essere ammesso come socio e mi impegno a rispettare lo statuto, le norme di safeguarding, i regolamenti e le delibere dell'associazione.",
       type: "checkbox",
       required: true,
-      link: { href: "/statuto/", text: "statuto" },
+      links: [
+        { href: "/statuto/", text: "statuto" },
+        { href: "/safeguarding/", text: "norme di safeguarding" },
+      ],
     },
     {
       name: "presa_visione_privacy",
       label: "Ho letto l'informativa sul trattamento dei dati personali.",
       type: "checkbox",
       required: true,
-      link: {
-        href: "/privacy/iscrizione/",
-        text: "informativa sul trattamento dei dati personali",
-      },
+      links: [
+        {
+          href: "/privacy/iscrizione/",
+          text: "informativa sul trattamento dei dati personali",
+        },
+      ],
     },
   ],
 };

@@ -8,8 +8,8 @@ export interface FormField {
   inputmode?: "numeric";
   maxLength?: number;
   help?: string;
-  /** Checkboxes only: links `text`, which must appear in the label. */
-  link?: { href: string; text: string };
+  /** Checkboxes only: links each `text`, in the order they have in the label. */
+  links?: { href: string; text: string }[];
   uppercase?: boolean;
   /** Returns an error message, or undefined when the value is valid. */
   check?: (value: string, now: Date) => string | undefined;
