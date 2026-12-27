@@ -7,6 +7,7 @@ export interface FormField {
   autocomplete?: string;
   inputmode?: "numeric";
   maxLength?: number;
+  defaultValue?: string;
   help?: string;
   /** Checkboxes only: links `text`, which must appear in the label. */
   link?: { href: string; text: string };
