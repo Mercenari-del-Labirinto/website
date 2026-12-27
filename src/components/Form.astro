@@ -68,15 +68,19 @@ const siteKey =
                 ))}
               </select>
             )}
-            {!["checkbox", "textarea", "select"].includes(field.type) && (
-              <input
-                type={field.type}
-                autocomplete={field.autocomplete}
-                inputmode={field.inputmode}
-                maxlength={field.type === "date" ? undefined : maxLength(field)}
-                {...attributes}
-              />
-            )}
+            {field.type !== "checkbox" &&
+              field.type !== "textarea" &&
+              field.type !== "select" && (
+                <input
+                  type={field.type}
+                  autocomplete={field.autocomplete}
+                  inputmode={field.inputmode}
+                  maxlength={
+                    field.type === "date" ? undefined : maxLength(field)
+                  }
+                  {...attributes}
+                />
+              )}
             <small id={`${id}-help`}>{field.help}</small>
             <small id={`${id}-error`} class="error" data-error={field.name} />
           </div>

@@ -10,10 +10,13 @@ npm ci          # install dependencies
 npm run dev     # start dev server (http://localhost:4321)
 npm run build   # production build
 npm run format  # run prettier on all files
+npm run check   # check TypeScript types
+npm test        # test the forms Worker
 ```
 
-There are no automated tests. Verify changes by running `npm run build`
-and checking for errors.
+Pre-commit hooks run the type check and the tests, locally and on GitHub.
+Only the forms have tests: verify other changes by running `npm run build` and
+checking for errors.
 
 ## Architecture
 

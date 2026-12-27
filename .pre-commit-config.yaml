@@ -29,6 +29,14 @@ repos:
         files: ^src/content/blog/.*\.(md|mdx)$
   - repo: local
     hooks:
+      - id: type-check
+        name: Check TypeScript types
+        entry: npm run check
+        language: system
+        pass_filenames: false
+        files: \.(astro|ts|js|mjs)$|^(package|package-lock|tsconfig)\.json$
+  - repo: local
+    hooks:
       - id: forms-test
         name: Test the forms Worker
         entry: npm test

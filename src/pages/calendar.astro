@@ -51,8 +51,12 @@ if (!skipCalendar) {
   }
 }
 
-const dateOpts = { weekday: "long", day: "2-digit", month: "long" };
-const timeOpts = { hour: "2-digit", minute: "2-digit" };
+const dateOpts = {
+  weekday: "long",
+  day: "2-digit",
+  month: "long",
+} as const;
+const timeOpts = { hour: "2-digit", minute: "2-digit" } as const;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const now = new Date();
 
@@ -93,7 +97,7 @@ const events = Object.values(data)
     // All-day events have an exclusive end date, so subtract 24h to get
     // the actual last day of the event for display.
     if (isAllDay) {
-      endDate = new Date(endDate - DAY_MS);
+      endDate = new Date(endDate.getTime() - DAY_MS);
     }
 
     const sameDay = isSameDay(startDate, endDate);
@@ -118,7 +122,7 @@ const events = Object.values(data)
       startRaw: startDate,
     };
   })
-  .sort((a, b) => a.startRaw - b.startRaw);
+  .sort((a, b) => a.startRaw.getTime() - b.startRaw.getTime());
 
 if (!skipCalendar && events.length === 0) {
   throw new Error(
