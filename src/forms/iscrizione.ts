@@ -1,5 +1,6 @@
 import { addDays, formatItalian, romeDate } from "./dates.ts";
 import type { FormDefinition } from "./types.ts";
+import { matches } from "./validate.ts";
 
 // Letters may replace digits when two people would share the same code.
 const CODICE_FISCALE =
@@ -67,10 +68,7 @@ export const iscrizione: FormDefinition = {
       required: true,
       maxLength: 16,
       uppercase: true,
-      check: (value) =>
-        CODICE_FISCALE.test(value)
-          ? undefined
-          : "Inserisci un codice fiscale valido.",
+      check: matches(CODICE_FISCALE, "Inserisci un codice fiscale valido."),
     },
     {
       name: "indirizzo",
@@ -87,8 +85,7 @@ export const iscrizione: FormDefinition = {
       required: true,
       maxLength: 5,
       autocomplete: "postal-code",
-      check: (value) =>
-        /^\d{5}$/.test(value) ? undefined : "Inserisci un CAP di 5 cifre.",
+      check: matches(/^\d{5}$/, "Inserisci un CAP di 5 cifre."),
     },
     {
       name: "comune",
@@ -106,10 +103,7 @@ export const iscrizione: FormDefinition = {
       uppercase: true,
       autocomplete: "address-level1",
       help: "Sigla di due lettere, per esempio LU.",
-      check: (value) =>
-        /^[A-Z]{2}$/.test(value)
-          ? undefined
-          : "Inserisci la sigla di due lettere.",
+      check: matches(/^[A-Z]{2}$/, "Inserisci la sigla di due lettere."),
     },
     {
       name: "email",

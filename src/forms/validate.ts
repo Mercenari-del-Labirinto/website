@@ -4,6 +4,10 @@ export function maxLength(field: FormField): number {
   return field.maxLength ?? (field.type === "textarea" ? 5000 : 200);
 }
 
+export function matches(pattern: RegExp, message: string) {
+  return (value: string) => (pattern.test(value) ? undefined : message);
+}
+
 function isRealDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);

@@ -36,8 +36,15 @@ To add a form:
 
 1. Create `src/forms/<id>.ts` and add it to the list in `src/forms/index.ts`.
 2. Create a page that renders `<Form form={...} />`, and its privacy notice.
-3. Set the recipients secret named by `recipientsSecret` (it must start with
-   `RECIPIENTS_`), then deploy the Worker.
+3. In Cloudflare Email Service, verify each recipient as a destination address.
+4. Set the recipients in the secret named by the form's `recipientsSecret` (it
+   must start with `RECIPIENTS_`), separated by commas:
+
+   ```sh
+   npx wrangler secret put RECIPIENTS_ISCRIZIONE -c worker/wrangler.jsonc
+   ```
+
+5. Deploy the Worker with `npm run forms:deploy`.
 
 To try forms locally, run `npm run forms:dev` and `npm run dev` together. Emails
 are simulated, and Turnstile uses Cloudflare's testing keys. Run the tests with
@@ -45,16 +52,16 @@ are simulated, and Turnstile uses Cloudflare's testing keys. Run the tests with
 
 ### First-time setup
 
-1. In Cloudflare Email Service, onboard `mail.mercenari.org` for sending and verify
-   each recipient as a destination address.
+1. In Cloudflare Email Service, onboard `mail.mercenari.org` for sending.
 2. Create a Turnstile widget for `mercenari.org`. Set its site key as
    `PUBLIC_TURNSTILE_SITE_KEY` in the Pages build variables. Until it is set,
    the production site shows a notice instead of the form.
-3. Deploy with `npm run forms:deploy`, then set the secrets:
+3. Deploy with `npm run forms:deploy`, then set the Turnstile secret key:
 
    ```sh
    npx wrangler secret put TURNSTILE_SECRET -c worker/wrangler.jsonc
-   npx wrangler secret put RECIPIENTS_ISCRIZIONE -c worker/wrangler.jsonc
    ```
+
+4. Follow steps 3 and 4 above for each existing form.
 
 Deploy the Worker again whenever `src/forms/` or `worker/` changes.
