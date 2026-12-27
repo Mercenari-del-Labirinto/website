@@ -11,7 +11,9 @@ const valid = {
   luogo_nascita: "Lucca (LU)",
   codice_fiscale: "rssmra80a41e715x",
   indirizzo: "Via Roma 1",
-  comune: "55100 Lucca (LU)",
+  cap: "55100",
+  comune: "Lucca",
+  provincia: "lu",
   email: "maria@example.com",
   telefono: "+39 333 0000000",
   impegno_statuto: "on",
@@ -67,6 +69,7 @@ test("emails a valid submission to the form's recipients", async () => {
   assert.equal(message.replyTo, "maria@example.com");
   assert.equal(message.subject, "Domanda di iscrizione: Maria Rossi");
   assert.match(message.text, /Codice fiscale: RSSMRA80A41E715X/);
+  assert.match(message.text, /CAP: 55100\nComune: Lucca\nProvincia: LU\n/);
   assert.match(message.text, /Data di nascita: 01\/01\/1980/);
   assert.match(message.text, /entro il 25\/02\/2027/);
   assert.doesNotMatch(message.text, /token/);
@@ -77,6 +80,8 @@ const invalid: [string, string, string][] = [
   ["unaccepted required checkbox", "impegno_statuto", ""],
   ["malformed email", "email", "maria"],
   ["malformed codice fiscale", "codice_fiscale", "ABC"],
+  ["malformed CAP", "cap", "5510"],
+  ["province written in full", "provincia", "Lucca"],
   ["impossible date", "data_nascita", "1980-02-31"],
   ["applicant turning 18 tomorrow", "data_nascita", "2008-12-28"],
   ["line break in a single-line field", "nome", "Maria\r\nBcc: x@example.com"],

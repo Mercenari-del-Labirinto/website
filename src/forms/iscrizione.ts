@@ -81,10 +81,35 @@ export const iscrizione: FormDefinition = {
       help: "Via e numero civico.",
     },
     {
-      name: "comune",
-      label: "CAP, comune e provincia",
+      name: "cap",
+      label: "CAP",
       type: "text",
       required: true,
+      maxLength: 5,
+      autocomplete: "postal-code",
+      check: (value) =>
+        /^\d{5}$/.test(value) ? undefined : "Inserisci un CAP di 5 cifre.",
+    },
+    {
+      name: "comune",
+      label: "Comune",
+      type: "text",
+      required: true,
+      autocomplete: "address-level2",
+    },
+    {
+      name: "provincia",
+      label: "Provincia",
+      type: "text",
+      required: true,
+      maxLength: 2,
+      uppercase: true,
+      autocomplete: "address-level1",
+      help: "Sigla di due lettere, per esempio LU.",
+      check: (value) =>
+        /^[A-Z]{2}$/.test(value)
+          ? undefined
+          : "Inserisci la sigla di due lettere.",
     },
     {
       name: "email",
